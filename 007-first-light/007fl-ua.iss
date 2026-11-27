@@ -1,7 +1,7 @@
 ﻿; Інсталятор українізатора 007 First Light (увімкнення української + озвучка), Inno Setup 6. Збірка: installer\make.ps1
 ; Файлів гри в інсталяторі НЕМАЄ: власні chunk0patch1/chunk1patch1.rpkg (лише наша озвучка) + патчі HDiffPatch для
 ; Runtime\packagedefinition.txt (patchlevel=1) і Retail\thumbs.dat (+uk). Оригінали лишаються поруч як *.orig; видалення повертає все.
-#define AppVer "1.0"
+#define AppVer "1.1"
 #define SiteUrl "https://gamerent.com.ua"
 #define DonateUrl "https://send.monobank.ua/jar/Ry1LdCDFF"
 #define Payload "..\build\installer-payload"

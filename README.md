@@ -12,7 +12,7 @@ Source code of the Windows installers for our free fan Ukrainian localizations p
 | Phantom Blade Zero — Ukrainian text + voice-over | https://www.nexusmods.com/phantombladezero/mods/954 | 1.0 |
 | Onimusha: Way of the Sword — Ukrainian text + voice-over | https://www.nexusmods.com/onimushawayofthesword/mods/389 | 1.0 |
 | STAR WARS Zero Company — Ukrainian text + voice-over | https://gamerent.com.ua/en/ukrainizatory/star-wars-zero-company | 1.0 |
-| 007 First Light — Ukrainian language unlock + voice-over | https://gamerent.com.ua/en/ukrainizatory/007-first-light | 1.0 |
+| 007 First Light — Ukrainian language unlock + voice-over | https://gamerent.com.ua/en/ukrainizatory/007-first-light | 1.1 |
 
 Each installer is a plain [Inno Setup 6](https://jrsoftware.org/isinfo.php) script (`*.iss`, Pascal Script in the `[Code]`
 section). Comments in the scripts are in Ukrainian; a summary of what each one does is below.
