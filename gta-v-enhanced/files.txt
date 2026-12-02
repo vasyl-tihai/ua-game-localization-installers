@@ -1,0 +1,14 @@
+﻿; Файли, які створює українізатор у <гра>\mods: компонент | шлях (оригінал <гра>\<шлях> → <гра>\mods\<шлях>)
+text|update\update.rpf
+text|update\update2.rpf
+voice|x64\audio\sfx\CUTSCENE_MASTERED_ONLY.rpf
+voice|x64\audio\sfx\PROLOGUE.rpf
+voice|x64\audio\sfx\STREAMS.rpf
+voice|x64\audio\sfx\SS_AC.rpf
+voice|x64\audio\sfx\SS_DE.rpf
+voice|x64\audio\sfx\SS_FF.rpf
+voice|x64\audio\sfx\SS_GM.rpf
+voice|x64\audio\sfx\SS_NP.rpf
+voice|x64\audio\sfx\SS_QR.rpf
+voice|x64\audio\sfx\SS_ST.rpf
+voice|x64\audio\sfx\SS_UZ.rpf

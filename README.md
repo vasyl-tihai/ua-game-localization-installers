@@ -13,6 +13,7 @@ Source code of the Windows installers for our free fan Ukrainian localizations p
 | Onimusha: Way of the Sword — Ukrainian text + voice-over | https://www.nexusmods.com/onimushawayofthesword/mods/389 | 1.0 |
 | STAR WARS Zero Company — Ukrainian text + voice-over | https://gamerent.com.ua/en/ukrainizatory/star-wars-zero-company | 1.0 |
 | 007 First Light — Ukrainian language unlock + voice-over | https://gamerent.com.ua/en/ukrainizatory/007-first-light | 1.1 |
+| Grand Theft Auto V Enhanced — Ukrainian text + voice-over (story mode) | https://gamerent.com.ua/en/ukrainizatory/grand-theft-auto-v | 1.0 |
 
 Each installer is a plain [Inno Setup 6](https://jrsoftware.org/isinfo.php) script (`*.iss`, Pascal Script in the `[Code]`
 section). Comments in the scripts are in Ukrainian; a summary of what each one does is below.
@@ -101,8 +102,25 @@ section). Comments in the scripts are in Ukrainian; a summary of what each one d
   in one ZIP). Building it needs the original game files and our localized files; `make.ps1` runs `hdiffz.exe` for each line
   of `files.txt` and then `ISCC.exe`.
 
+**Grand Theft Auto V Enhanced** (`gta-v-enhanced/gtav-ua.iss` + generated `gen.iss`, `make.ps1`, `files.txt`, `toggle.ps1`)
+- Finds the game folder (Steam app 3240220, folder with `GTA5_Enhanced.exe`) or asks for it. Story mode only.
+- We do not redistribute game files. The installer ships only HDiffPatch (sisong, MIT) patches and `hpatchz.exe`: for each
+  line of `files.txt` it builds our open (unencrypted) copy of a game archive from the player's own file —
+  `<game>\<path>` → `<game>\mods\<path>` (text and fonts: `update\update.rpf`, `update\update2.rpf`; voice-over: the
+  speech `.rpf` archives in `x64\audio\sfx`). Original game files are never modified. Each original is checked by size
+  before patching and each result by size + SHA-1 (listed in `gen.iss`).
+- The `mods` folder is loaded by RageOpenV. Its author asks not to redistribute it, so the installer does not ship it:
+  the player downloads `RageOpenV.asi` from https://www.gta5-mods.com/scripts/rageopenv (the installer warns and offers
+  to open that page if it is missing). Ultimate ASI Loader (`xinput1_4.dll`, ThirteenAG, MIT) is copied only if no ASI
+  loader is present.
+- GTA Online uses BattlEye, so the Start menu gets two shortcuts running `toggle.ps1 off|on`: it renames
+  `xinput1_4.dll` ↔ `xinput1_4.dll.ua-off` (mods off for online / back on for story mode).
+- The voice-over is an optional component. The payload is ~2.3 GB, so Inno Setup splits it into `setup.exe` +
+  `setup-1.bin` (distributed together in one ZIP). Uninstall removes the `mods` archives we created.
+
 No installer downloads anything, runs anything from the internet, or touches files outside the game folder and the
-game's own settings files listed above. The only external programs run are `W3UaVo.exe` / `CrUaVo.exe` (built from this repo) and `hpatchz.exe` (GTA IV, HDiffPatch, MIT). On the finish page there are two optional buttons that open our website and a
+game's own settings files listed above. The only external programs run are `W3UaVo.exe` / `CrUaVo.exe` (built from this repo) and `hpatchz.exe` (GTA IV, GTA V, HDiffPatch, MIT); the GTA V
+Start menu shortcuts run `toggle.ps1` (PowerShell, from this repo). On the finish page there are two optional buttons that open our website and a
 voluntary donation page in the default browser.
 
 ## Manual install ZIPs (no .exe)
